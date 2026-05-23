@@ -20,9 +20,15 @@ function Ensure-Installed {
         & $InstallScript
         $Command = Get-Command $Executable -ErrorAction SilentlyContinue
     }
+
+    # Reload environment variables
+    $env:PATH = [System.Environment]::GetEnvironmentVariable("PATH","Machine") + ";" +
+                [System.Environment]::GetEnvironmentVariable("PATH","User")
+
     if (!$Command) {
         Panic "$Executable not found after installing"
     }
+
     $ExecutablePath = $Command.Source
     $SpacesCount = 30 - $Executable.Length
     $Spaces = New-Object String(' ', $SpacesCount)
@@ -48,6 +54,13 @@ function Install-Tree-Sitter-CLI {
     Ensure-Installed -Executable "tree-sitter" -InstallScript { scoop install tree-sitter }
 }
 
+function Install-Python {
+    # Remove the Python app execution aliases that takes you to the Microsoft Store.
+    Remove-Item "$env:LOCALAPPDATA\Microsoft\WindowsApps\python*.exe" -Force
+    Ensure-Installed -Executable "python" -InstallScript { winget install Python.Python.3.9 }
+
+}
+
 function Sync-Neovim-Config {
     $sourcePath = Join-Path $PSScriptRoot "../.config/nvim"
     $destinationPath = Join-Path $PSScriptRoot "../AppData/Local/nvim"
@@ -65,4 +78,5 @@ Install-Scoop
 Install-Ripgrep
 Install-Bat
 Install-Tree-Sitter-CLI
+Install-Python
 Sync-Neovim-Config
