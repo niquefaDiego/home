@@ -35,8 +35,8 @@ vim.o.updatetime = 888
 -- mapped sequence wait time in ms (default is 1000)
 vim.o.timeoutlen = 300
 
--- vertical line at 100 characters
-vim.opt.colorcolumn = "100"
+-- vertical line at 120 characters
+vim.opt.colorcolumn = "120"
 
 vim.o.list = true
 vim.opt.listchars = {tab = '» ', trail = '·', nbsp = '␣'}
