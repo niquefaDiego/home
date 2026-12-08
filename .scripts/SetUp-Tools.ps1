@@ -105,6 +105,7 @@ $script:WingetPath = $wingetCommand.Path
 $packages = @(
     @{ Executable = 'rg.exe'; PackageId = 'BurntSushi.ripgrep.MSVC' }
     @{ Executable = 'bat.exe'; PackageId = 'sharkdp.bat' }
+    @{ Executable = 'glow.exe'; PackageId = 'charmbracelet.glow' }
     @{ Executable = 'tree-sitter.exe'; PackageId = 'tree-sitter.tree-sitter-cli' }
     # Preserves the original version choice; Python 3.9 is end-of-life.
     @{ Executable = 'python.exe'; PackageId = 'Python.Python.3.9' }
