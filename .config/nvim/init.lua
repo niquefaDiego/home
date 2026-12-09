@@ -26,8 +26,8 @@ vim.o.showmode = false
 vim.o.signcolumn = 'yes'
 
 -- share clipboard with OS
--- Not using it because it might break Ctrl-v (block mode for multi-line edits)
--- vim.o.clipboard = "unnamedplus"
+-- Ctrl-v still enters Visual Block mode; terminal keybindings are separate.
+vim.o.clipboard = "unnamedplus"
 
 -- idle ms for saving file to disk for crash-recovery, default is 4000
 vim.o.updatetime = 888
@@ -99,9 +99,7 @@ vim.keymap.set("n", "<leader>d", function()
   vim.diagnostic.open_float(0, { scope = "line" })
 end, { desc = "Open full diagnostic message" })
 
-require("config.lazy")
-
-vim.cmd[[colorscheme tokyonight]]
+require("config.pack")
 
 -- lsp mappings
  local lsp_attach_group = vim.api.nvim_create_augroup('user-lsp-attach', { clear = true })

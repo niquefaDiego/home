@@ -1,5 +1,0 @@
-return {
-    {
-        "dlyongemallo/diffview.nvim"
-    }
-}
