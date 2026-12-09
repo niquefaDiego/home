@@ -8,7 +8,7 @@ return function()
     -- find file in working directory
     vim.keymap.set("n", "<leader>fd", builtin.find_files)
     -- grep in working directory
-    vim.keymap.set("n", "<Leader>gd", require("telescope.builtin").live_grep, { noremap = true, silent = true })
+    vim.keymap.set("n", "<leader>sd", require("telescope.builtin").live_grep, { noremap = true, silent = true })
 
     -- find file in neovim config
     vim.keymap.set(

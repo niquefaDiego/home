@@ -38,6 +38,7 @@ vim.pack.add({
 }, { confirm = false, load = true })
 
 require("plugins.tokyonight")()
+require("plugins.codediff")()
 require("plugins.mini")()
 require("plugins.telescope")()
 require("plugins.treesitter")()

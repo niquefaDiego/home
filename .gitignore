@@ -2,6 +2,7 @@
 
 !/README
 !/.gitignore
+!/AGENTS.md
 
 !/.scripts/
 !/.scripts/*

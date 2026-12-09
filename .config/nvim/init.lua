@@ -99,6 +99,9 @@ vim.keymap.set("n", "<leader>d", function()
   vim.diagnostic.open_float(0, { scope = "line" })
 end, { desc = "Open full diagnostic message" })
 
+vim.keymap.set("n", "<leader>cd", ":CodeDiff ", { desc = "Enter CodeDiff command" })
+vim.keymap.set("n", "<leader>oc", "<cmd>CodeDiff<CR>", { desc = "Open CodeDiff" })
+
 require("config.pack")
 
 -- lsp mappings
@@ -152,6 +155,8 @@ vim.keymap.set("n", "<leader>q", function()
 end, { silent = true })
 
 vim.keymap.set("n", "<leader>m", ":messages<CR>", { desc = "Display neovim messages" })
+
+vim.keymap.set('n', '<leader>yf', '<cmd>%yank<CR>', { desc = 'Yank entire file' })
 
 -- Copy relative path
 vim.keymap.set('n', '<leader>yp', function()

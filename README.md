@@ -55,3 +55,52 @@ Reopen a buffer if its parser was still installing when it opened.
 
 Telescope loads its native fzf sorter, which requires `make` and GCC/Clang to
 build automatically on install and update.
+
+CodeDiff opens inline diffs by default; use `:CodeDiff --side-by-side` to
+override the layout for a session.
+
+## Neovim shortcut cheatsheet
+
+`<leader>` = Space. Normal mode unless noted; LSP mappings apply only to attached
+buffers. These are custom mappings, not a list of all built-in/plugin defaults.
+
+| Shortcut | Action |
+|---|---|
+| `<leader>c` | Toggle quickfix window |
+| `<leader>]` | Next quickfix item |
+| `<leader>[` | Previous quickfix item |
+| `<leader>d` | Show diagnostic for current line |
+| `<leader>cd` | Prefill `:CodeDiff `; add arguments or press Enter |
+| `<leader>oc` | Open CodeDiff with no arguments (inline by default) |
+| `<leader>od` | Open file explorer (mini.files) |
+| `<leader>q` | Delete current buffer |
+| `<leader>m` | Show Neovim messages |
+| `<leader>yf` | Yank entire buffer to OS clipboard |
+| `<leader>yp` | Copy relative file path to OS clipboard |
+| `<leader>fd` | Find files in working directory |
+| `<leader>sd` | Search text in working directory |
+| `<leader>fn` | Find files in Neovim config |
+| `<leader>fnp` | Find files in native plugin directory |
+| `<leader>fh` | Search help tags |
+| `<leader>rn` | LSP: rename symbol |
+| `<leader>ca` | LSP: code actions |
+| `<leader>f` | LSP: format buffer asynchronously |
+| `gD` | LSP: go to declaration |
+| `gd` | LSP: go to definition |
+| `gi` | LSP: go to implementation |
+| `gr` | LSP: show references |
+| `K` | LSP: hover documentation |
+| `<C-k>` | LSP: signature help; overrides pane-up in attached buffers |
+| `<Esc>` | Clear search highlights |
+| `<C-f>` | Page forward; show scroll position for buffers with 300+ lines |
+| `<C-b>` | Page backward; show scroll position for buffers with 300+ lines |
+| `<C-h>` | Navigate to left Neovim/tmux pane |
+| `<C-j>` | Navigate to lower Neovim/tmux pane |
+| `<C-k>` | Navigate to upper Neovim/tmux pane (unless overridden by LSP) |
+| `<C-l>` | Navigate to right Neovim/tmux pane |
+| `<C-\>` | Navigate to last active Neovim/tmux pane |
+| `<C-Space>` | Navigate to next Neovim/tmux pane |
+| `ga` | Toggle split/join of arguments |
+| `gc{motion}` | Toggle comment over a motion |
+| `gc` | Toggle current-line comment; selected lines in Visual mode |
+| `gc` after an operator | Comment text object, e.g. `dgc` |
