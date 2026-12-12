@@ -148,15 +148,32 @@ vim.api.nvim_create_autocmd("BufWritePre", {
   end,
 })
 
--- open buffer directory with mini.files
+-- open buffer directory with its branch from the working directory
 vim.keymap.set("n", "<leader>od", function()
     local file = vim.api.nvim_buf_get_name(0)
-    local directory = vim.fn.getcwd()
+    local cwd = vim.fs.normalize(vim.fn.getcwd())
+    local directory = cwd
     if vim.bo.buftype == "" and vim.fn.filereadable(file) == 1 then
-        directory = vim.fn.fnamemodify(file, ":h")
+        directory = vim.fs.normalize(vim.fn.fnamemodify(file, ":h"))
     end
-    MiniFiles.open(directory, false)
-end, { silent = true, desc = "Open buffer directory in mini.files" })
+    local branch = { directory }
+    if directory ~= cwd then
+        for parent in vim.fs.parents(directory) do
+            table.insert(branch, 1, parent)
+            if parent == cwd then
+                break
+            end
+        end
+        if branch[1] ~= cwd then
+            branch = { directory }
+        end
+    end
+    if MiniFiles.close() == false then
+        return
+    end
+    MiniFiles.open(branch[1], false)
+    MiniFiles.set_branch(branch)
+end, { silent = true, desc = "Open buffer directory with working-directory branch in mini.files" })
 
 -- exit buffer
 vim.keymap.set("n", "<leader>q", function()
