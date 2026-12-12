@@ -5,6 +5,23 @@ return function()
     require("telescope").load_extension("fzf")
     local builtin = require("telescope.builtin")
 
+    vim.api.nvim_create_autocmd("VimEnter", {
+        group = vim.api.nvim_create_augroup("user-telescope-startup", { clear = true }),
+        once = true,
+        callback = function()
+            local directory = vim.api.nvim_buf_get_name(0)
+            if vim.fn.isdirectory(directory) ~= 1 then
+                return
+            end
+
+            vim.bo.bufhidden = "wipe"
+            vim.cmd.enew()
+            vim.schedule(function()
+                builtin.find_files({ cwd = directory })
+            end)
+        end,
+    })
+
     -- find file in working directory
     vim.keymap.set("n", "<leader>fd", builtin.find_files)
     -- grep in working directory

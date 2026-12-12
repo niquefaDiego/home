@@ -18,7 +18,11 @@ return function()
             return MiniTabline.default_format(buf_id, label)
         end
     })
-    require('mini.files').setup()
+    require('mini.files').setup({
+        options = {
+            use_as_default_explorer = false,
+        },
+    })
     require('mini.cursorword').setup()
     require('mini.jump').setup({
         delay = {

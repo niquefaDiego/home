@@ -55,6 +55,10 @@ Reopen a buffer if its parser was still installing when it opened.
 
 Telescope loads its native fzf sorter, which requires `make` and GCC/Clang to
 build automatically on install and update.
+Starting Neovim on a folder (for example, `nvim .`) opens Telescope's file
+picker rooted at that folder instead of netrw. Starting without an argument or
+opening a file does not launch the picker. mini.files remains available through
+`<leader>od`.
 
 CodeDiff opens inline diffs by default; use `:CodeDiff --side-by-side` to
 override the layout for a session.
@@ -72,7 +76,7 @@ buffers. These are custom mappings, not a list of all built-in/plugin defaults.
 | `<leader>d` | Show diagnostic for current line |
 | `<leader>cd` | Prefill `:CodeDiff `; add arguments or press Enter |
 | `<leader>oc` | Open CodeDiff with no arguments (inline by default) |
-| `<leader>od` | Open file explorer (mini.files) |
+| `<leader>od` | Open mini.files manually; automatic directory opening is disabled |
 | `<leader>q` | Delete current buffer |
 | `<leader>m` | Show Neovim messages |
 | `<leader>yf` | Yank entire buffer to OS clipboard |
