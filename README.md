@@ -76,7 +76,7 @@ buffers. These are custom mappings, not a list of all built-in/plugin defaults.
 | `<leader>d` | Show diagnostic for current line |
 | `<leader>cd` | Prefill `:CodeDiff `; add arguments or press Enter |
 | `<leader>oc` | Open CodeDiff with no arguments (inline by default) |
-| `<leader>od` | Open mini.files manually; automatic directory opening is disabled |
+| `<leader>od` | Open mini.files in current buffer's directory; use working directory if no saved file |
 | `<leader>q` | Delete current buffer |
 | `<leader>m` | Show Neovim messages |
 | `<leader>yf` | Yank entire buffer to OS clipboard |

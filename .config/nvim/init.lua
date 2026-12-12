@@ -148,10 +148,15 @@ vim.api.nvim_create_autocmd("BufWritePre", {
   end,
 })
 
--- open working directory with mini.files
+-- open buffer directory with mini.files
 vim.keymap.set("n", "<leader>od", function()
-    vim.cmd[[lua MiniFiles.open()]]
-end, { silent = true })
+    local file = vim.api.nvim_buf_get_name(0)
+    local directory = vim.fn.getcwd()
+    if vim.bo.buftype == "" and vim.fn.filereadable(file) == 1 then
+        directory = vim.fn.fnamemodify(file, ":h")
+    end
+    MiniFiles.open(directory, false)
+end, { silent = true, desc = "Open buffer directory in mini.files" })
 
 -- exit buffer
 vim.keymap.set("n", "<leader>q", function()
